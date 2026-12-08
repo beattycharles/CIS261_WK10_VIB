@@ -37,12 +37,11 @@ class Student:
 
 def get_menu_choice():
     print("\nStudent Grade Calculator")
-    print("1 - Add a student")
-    print("2 - Display all students")
-    print("3 - Display class statistics")
-    print("4 - Search by student name")
-    print("5 - Save records")
-    print("Press ESC to save and exit")
+    print("1. Add New Student")
+    print("2. Display All Students")
+    print("3. Search Students by Name")
+    print("4. View Class Statistics")
+    print("5. Save and Exit (or press ESC)")
 
     if not sys.stdin.isatty():
         return input("Choose an option: ").strip().lower()
@@ -216,7 +215,7 @@ def main():
     while True:
         try:
             choice = get_menu_choice()
-            if choice == "\x1b" or choice == "esc":
+            if choice in ("\x1b", "esc", "5"):
                 save_students(students)
                 print("Goodbye.")
                 break
@@ -226,13 +225,11 @@ def main():
             elif choice == "2":
                 display_students(students)
             elif choice == "3":
-                display_statistics(students)
-            elif choice == "4":
                 search_students(students)
-            elif choice == "5":
-                save_students(students)
+            elif choice == "4":
+                display_statistics(students)
             elif choice:
-                print("Invalid option. Choose 1, 2, 3, 4, or 5, or press ESC to exit.")
+                print("Invalid option. Choose 1, 2, 3, 4, or 5.")
         except EOFError:
             print("\nInput ended. Saving records before exit.")
             save_students(students)
